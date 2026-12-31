@@ -13,6 +13,8 @@
       <render_engine>ogre2</render_engine>
     </plugin>
 
+   <!-- light -->
+
     <light type="directional" name="sun">
       <cast_shadows>false</cast_shadows>
       <pose>0 0 10 
@@ -24,6 +26,7 @@
     </light>
 
    <!-- Dark floor -->
+
     <model name="dark_floor">
       <static>true</static>
       <pose>0 0 0 
@@ -58,16 +61,17 @@
     </model>
  
   <!-- work table -->
+
     <model name="work_table">
       <static>true</static>
-      <pose>  0 0 0.81
+      <pose>  0 0 0.83
               0 0 0
       </pose>
       <link name="table_top">
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/kamal/le_robot_ws/src/le_robot_world/meshes/mesh_file_table.stl</uri>
+              <uri>model://le_robot_world/meshes/table.stl</uri>
             </mesh>
           </geometry>
           <material>
@@ -76,10 +80,10 @@
           </material>
         </visual>
         <collision name="collision">
-          <pose>0 0 -0.432 0 0 0</pose>
+          <pose>0 0 -0.415 0 0 0</pose>
           <geometry>
             <box>
-              <size>1.21 0.74 0.864</size>
+              <size>1.21 0.74 0.83</size>
             </box>
           </geometry>
         </collision>
@@ -87,28 +91,28 @@
     </model>
 
  <!-- rack -->
+
     <model name="rack">
       <static>true</static>
-      <pose>-0.61 0 0.81
+      <pose>-0.6 0 0.83
             0 0 0
       </pose>
       <link name="rack_link">
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/kamal/le_robot_ws/src/le_robot_world/meshes/mesh_file_rack.stl</uri>
+              <uri>model://le_robot_world/meshes/rack.stl</uri>
             </mesh>
           </geometry>
            <material>
               <ambient>0.30 0.18 0.10 1</ambient>
               <diffuse>0.48 0.28 0.15 1</diffuse>
            </material>
-
         </visual>
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/kamal/le_robot_ws/src/le_robot_world/meshes/mesh_file_rack.stl</uri>
+              <uri>model://le_robot_world/meshes/rack.stl</uri>
             </mesh>
           </geometry>
         </collision>
@@ -116,24 +120,25 @@
     </model> 
 
   <!-- object -->
+
     <model name="cube_1">
       <static>false</static>
-      <pose>0 0 0.886
+      <pose>0 0 0.9
             0 0 0
       </pose>
       <link name="cube_link">
-        <inertial>
-          <mass>0.05</mass>
-          <inertia>
-            <ixx>1.333e-5</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>1.333e-5</iyy>
-            <iyz>0</iyz>
-            <izz>1.333e-5</izz>
-          </inertia>
-        </inertial>
-
+        <visual name="cube_body_1">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.22 0.02 1</ambient>
+            <diffuse>0.65 0.22 0.02 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
         <collision name="collision">
           <geometry>
             <box>
@@ -149,19 +154,19 @@
             </friction>
           </surface>
         </collision>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>1.333e-5</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1.333e-5</iyy>
+            <iyz>0</iyz>
+            <izz>1.333e-5</izz>
+          </inertia>
+        </inertial>
 
-        <visual name="cube_body_1">
-          <geometry>
-            <box>
-              <size>0.04 0.04 0.04</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>0.65 0.22 0.02 1</ambient>
-            <diffuse>0.65 0.22 0.02 1</diffuse>
-            <specular>0.05 0.05 0.05 1</specular>
-          </material>
-        </visual>
+  <!-- aruco -->
 
         <visual name="aruco_top">
           <pose>0 0 0.0205
@@ -179,7 +184,7 @@
             <specular>0.02 0.02 0.02 1</specular>
             <pbr>
               <metal>
-                <albedo_map>file:///home/kamal/le_robot_ws/src/le_robot_world/textures/aruco_0.png</albedo_map>
+                <albedo_map>model://le_robot_world/textures/aruco_0.png</albedo_map>
                 <roughness>0.9</roughness>
                 <metalness>0.0</metalness>
               </metal>
@@ -193,38 +198,60 @@
   <!-- camera -->
     <model name="camera">
       <static>true</static>
-      <pose>0.50 0 1.65
-            0 0.75 -3.14
-      </pose>
+      <pose>0.50 0 1.65 0 0.75 -3.14</pose>
       <link name="camera_link">
+        <inertial>
+          <mass>0.13</mass>
+          <inertia>
+            <ixx>0.0001294</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0000646</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001107</izz>
+          </inertia>
+        </inertial>
         <visual name="visual">
           <geometry>
             <box>
-              <size>0.046 0.090 0.050</size>
+              <size>0.046 0.090 0.062</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.1 0.1 0.1 1</ambient>
-            <diffuse>0.15 0.15 0.15 1</diffuse>
+            <ambient>0.42 0.43 0.44 1</ambient>
+            <diffuse>0.62 0.63 0.64 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+        <visual name="lens_visual">
+          <pose>0.024 0 0 0 1.570796 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.009</radius>
+              <length>0.003</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.05 1</ambient>
+            <diffuse>0.08 0.08 0.08 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
           </material>
         </visual>
         <collision name="collision">
           <geometry>
             <box>
-              <size>0.046 0.090 0.050</size>
+              <size>0.046 0.090 0.062</size>
             </box>
           </geometry>
         </collision>
         <sensor name="lenovo_300_camera" type="camera">
-          <pose>0.023 0 0
-                0 0 0
-          </pose>
+          <pose>0.023 0 0 0 0 0</pose>
           <always_on>true</always_on>
           <update_rate>30</update_rate>
           <visualize>true</visualize>
           <topic>/camera/image_raw</topic>
           <camera>
-            <horizontal_fov>1.5127</horizontal_fov>
+            <horizontal_fov>1.5207</horizontal_fov>
             <image>
               <width>1920</width>
               <height>1080</height>
@@ -238,7 +265,7 @@
           </camera>
         </sensor>
       </link>
-    </model> 
+    </model>
 
   </world>
 </sdf>

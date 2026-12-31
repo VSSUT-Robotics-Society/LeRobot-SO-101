@@ -16,6 +16,7 @@ install(DIRECTORY
   launch
   worlds
   meshes
+  textures
   DESTINATION share/${PROJECT_NAME}
 )
 
